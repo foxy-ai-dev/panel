@@ -29,11 +29,10 @@ jobs:
             exit 1
           fi
 
-      - name: اجرای migration پایگاه‌داده
-        run: wrangler d1 migrations apply foxy-ai-developer-panel --remote
-
-      - name: استقرار Worker و داشبورد
-        run: wrangler deploy
+      - name: اجرای migration و استقرار Worker
+        run: |
+          wrangler d1 migrations apply foxy-ai-developer-panel --remote
+          wrangler deploy
         env:
-          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
