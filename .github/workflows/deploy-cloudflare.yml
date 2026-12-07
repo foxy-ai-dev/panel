@@ -29,6 +29,9 @@ jobs:
             exit 1
           fi
 
+      - name: اجرای migration پایگاه‌داده
+        run: wrangler d1 migrations apply foxy-ai-developer-panel --remote
+
       - name: استقرار Worker و داشبورد
         run: wrangler deploy
         env:
