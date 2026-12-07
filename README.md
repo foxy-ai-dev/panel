@@ -52,6 +52,14 @@
 ## انتشار نسخه‌ها
 در مخزن، به بخش Actions → Foxy Panel Release → Run workflow بروید و شماره نسخه سه‌قسمتی مانند 0.1.0 را وارد کنید. گردش‌کار یک تگ foxy-panel-vX.Y.Z می‌سازد و ZIP همان نسخه را در GitHub Releases منتشر می‌کند.
 
+
+## انتشار خودکار روی Cloudflare
+برای اجرای گردش‌کار Deploy، در GitHub به Settings → Secrets and variables → Actions بروید و این دو Repository Secret را بسازید:
+- CLOUDFLARE_API_TOKEN با دسترسی‌های لازم برای Workers و D1
+- CLOUDFLARE_ACCOUNT_ID شناسه حساب Cloudflare
+
+سپس یک D1 با نام foxy-ai-developer-panel بسازید، شناسه آن را در wrangler.jsonc وارد کنید و از بخش Workers & Pages، مقادیر MANAGER_BOT_TOKEN و WEBHOOK_SECRET را به‌عنوان Secret و ADMIN_CHAT_ID و PANEL_URL را به‌عنوان Variable تنظیم کنید. در پایان از Actions → Deploy Foxy Panel to Cloudflare → Run workflow را اجرا کنید. قبل از آن مطمئن شوید که D1 و مقادیر Secret واقعاً آماده‌اند.
+
 ## ساختار
 - public/index.html رابط داشبورد
 - worker/index.js webhook و فرمان‌های بات
