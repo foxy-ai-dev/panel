@@ -84,6 +84,6 @@ function light(on){document.body.classList.toggle('light',on);$('#lightSwitch').
 try{light(localStorage.getItem('foxydev-theme')==='light')}catch(e){light(false)}
 $$('[data-color]').forEach(b=>b.addEventListener('click',()=>{$$('[data-color]').forEach(e=>e.classList.toggle('selected',e===b));document.documentElement.style.setProperty('--orange',b.dataset.color);toast('رنگ پنل تغییر کرد.')}));
 $('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLocaleLowerCase('fa');$$('.nav button').forEach(b=>b.hidden=q&&!b.textContent.toLocaleLowerCase('fa').includes(q))});
-$('#date').textContent=new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(new Date());$('#guideBtn').addEventListener('click',()=>{window.location.href='README.md'});$('#releaseBtn').addEventListener('click',()=>{window.location.href='https://github.com/foxy-ai-dev/panel/releases'});
+$('#date').textContent=new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(new Date());$('#guideBtn').addEventListener('click',()=>{window.open('https://github.com/foxy-ai-dev/panel/blob/main/README.md','_blank','noopener')});$('#releaseBtn').addEventListener('click',()=>{window.location.href='https://github.com/foxy-ai-dev/panel/releases'});
 window.addEventListener('resize',()=>{if($('#view-overview').classList.contains('active'))draw()});draw()})();
 </script></body></html>
