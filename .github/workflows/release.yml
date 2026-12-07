@@ -25,7 +25,7 @@ jobs:
         id: package
         shell: bash
         env:
-          VERSION: \${{ inputs.version }}
+          VERSION: ${{ inputs.version }}
         run: |
           if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "Version must look like 0.1.0"
@@ -40,9 +40,9 @@ jobs:
       - name: انتشار نسخه
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: \${{ steps.package.outputs.tag }}
+          tag_name: ${{ steps.package.outputs.tag }}
           target_commitish: main
-          name: Foxy AI Developer Panel v\${{ steps.package.outputs.version }}
+          name: Foxy AI Developer Panel v${{ steps.package.outputs.version }}
           body_path: CHANGELOG.md
           files: dist/Foxy-AI-Developer-Panel-*.zip
           fail_on_unmatched_files: true
