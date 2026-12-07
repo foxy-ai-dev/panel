@@ -1,0 +1,42 @@
+name: Check Foxy Panel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/**"
+      - "worker/**"
+      - "migrations/**"
+      - "wrangler.jsonc"
+      - ".github/workflows/**"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: دریافت کد
+        uses: actions/checkout@v4
+
+      - name: راه‌اندازی Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: بررسی syntax فایل Worker
+        run: node --check worker/index.js
+
+      - name: بررسی فایل‌های ضروری
+        shell: bash
+        run: |
+          test -s public/index.html
+          test -s worker/index.js
+          test -s migrations/0001_init.sql
+          test -s wrangler.jsonc
+          test -s README.md
+          test "$(cat VERSION)" = "0.1.0"
